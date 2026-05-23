@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Write journal entries that appear as a beautiful long-form feed." />
+    <title>Journal — write & publish</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header-inner">
+          <a href="#" class="logo" data-nav="feed">
+            <span class="logo-mark">J</span>
+            <span class="logo-text">Journal</span>
+          </a>
+          <nav class="nav">
+            <button type="button" class="nav-btn active" data-nav="feed">Feed</button>
+            <button type="button" class="nav-btn nav-btn--primary" data-nav="write">
+              New entry
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- Feed -->
+        <section id="view-feed" class="view view--active">
+          <div class="feed-header">
+            <h1 class="feed-title">Your journal</h1>
+            <p class="feed-subtitle">Long-form entries, shown like a personal blog feed.</p>
+          </div>
+          <div id="feed-empty" class="feed-empty hidden">
+            <div class="feed-empty-icon" aria-hidden="true">✎</div>
+            <h2>Nothing here yet</h2>
+            <p>Write your first entry — paragraphs, photos, whatever you need.</p>
+            <button type="button" class="btn btn--primary" data-nav="write">Start writing</button>
+          </div>
+          <div id="feed-list" class="feed-list" role="feed"></div>
+        </section>
+
+        <!-- Write -->
+        <section id="view-write" class="view">
+          <div class="compose">
+            <div class="compose-header">
+              <h1 class="compose-title">New entry</h1>
+              <p class="compose-hint">Write freely. Add images with the button or paste from clipboard.</p>
+            </div>
+
+            <form id="compose-form" class="compose-form">
+              <label class="field">
+                <span class="field-label">Title <span class="optional">(optional)</span></span>
+                <input
+                  type="text"
+                  id="entry-title"
+                  class="input input--title"
+                  placeholder="A moment, a thought, a day…"
+                  autocomplete="off"
+                />
+              </label>
+
+              <label class="field">
+                <span class="field-label">Your entry</span>
+                <textarea
+                  id="entry-body"
+                  class="textarea"
+                  rows="14"
+                  placeholder="Dear journal,&#10;&#10;Today I…"
+                  required
+                ></textarea>
+              </label>
+
+              <div class="compose-toolbar">
+                <label class="btn btn--ghost btn--file">
+                  <input type="file" id="image-input" accept="image/*" multiple hidden />
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <path d="M21 15l-5-5L5 21" />
+                  </svg>
+                  Add photos
+                </label>
+                <span class="toolbar-hint">Drag & drop or paste images too</span>
+              </div>
+
+              <div id="image-preview" class="image-preview" aria-live="polite"></div>
+
+              <div class="compose-actions">
+                <button type="button" class="btn btn--ghost" id="btn-discard">Discard</button>
+                <button type="submit" class="btn btn--primary" id="btn-publish">
+                  Publish to feed
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Single post detail -->
+        <section id="view-post" class="view">
+          <button type="button" class="back-link" id="btn-back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Back to feed
+          </button>
+          <article id="post-detail" class="post-detail"></article>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
